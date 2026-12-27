@@ -135,7 +135,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <h2 id="lockTitle" style="margin-top:0">Acesso administrativo</h2>
 <p class="muted" id="lockHelp">Crie uma senha para proteger o painel administrativo neste computador.</p>
 <label for="adminEmail">E-mail do administrador</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Digite o e-mail cadastrado no Supabase"><label for="adminPassword">Senha administrativa</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Digite sua senha">
-<p class="muted" id="connectionStatus">Conectando ao banco online...</p>
+<p class="muted" id="connectionStatus">Carregando conexão segura com o banco online...</p>
 <button class="primary" style="width:100%;margin-top:14px" onclick="unlockAdmin()">ACESSAR PAINEL</button>
 <p class="muted" style="margin-bottom:0">A proteção desta primeira versão é local, neste navegador. Na versão online, faremos autenticação segura pelo servidor.</p>
 </section>
@@ -171,7 +171,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 </section>
 </main><footer>CCB ITABAIANA PIEDADE · Protótipo inicial do sistema de senhas</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 <script>
+if(!window.supabase || !window.supabase.createClient){const st=document.getElementById("connectionStatus");if(st){st.textContent="Não foi possível carregar a biblioteca do Supabase. Verifique a internet ou bloqueio de CDN e atualize a página.";st.style.color="#b42318";}throw new Error("Supabase JS library unavailable");}
 const SUPABASE_URL='https://bzqjqespuykfjijtsrcz.supabase.co';
 const SUPABASE_KEY='sb_publishable_m-2pfg13YtQ3H6HVdf_kAw_1ylNpHps';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
